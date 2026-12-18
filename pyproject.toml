@@ -64,6 +64,10 @@ classifiers=[
     "Environment :: Other Environment",
 ]
 
+
+[project.optional-dependencies]
+crypt = ["cryptography==51.0.1", "python-dotenv==1.2.4"]
+
 [tool.setuptools]
 package-dir = {"" = "src"}
 packages = { find = { where = ["src"] } }

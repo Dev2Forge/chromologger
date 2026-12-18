@@ -1,39 +1,33 @@
-from typing import Union
-from io import TextIOWrapper
+from typing import Union, IO, Literal
 from pathlib import Path
+
+open_modes = Literal[
+	"r+", "+r", "rt+", "r+t", "+rt", "tr+", "t+r", "+tr", "w+", "+w",
+	"wt+", "w+t", "+wt", "tw+", "t+w", "+tw", "a+", "+a", "at+", "a+t",
+	"+at", "ta+", "t+a", "+ta", "x+", "+x", "xt+", "x+t", "+xt", "tx+",
+	"t+x", "+tx", "w", "wt", "tw", "a", "at", "ta", "x", "xt", "tx",
+	"r", "rt", "tr", "U", "rU", "Ur", "rtU", "rUt", "Urt", "trU",
+	"tUr", "Utr",
+]
 
 class FileManager:
 	@staticmethod
-	def open_file(file_relative_path:str, mode:str='a', encoding:str='utf-8') -> Union[TextIOWrapper, None]:
-		"""Obtiene la ruta absoluta del archivo (Resuelve rutas relativas)
-
-		Args:
-			`file_relative_path:str`: Ruta relativa al archivo (Se resolverá su ruta absoluta)
-
-		Returns:
-			`str`: Ruta absoluta del archivo
-		"""
-		# Obtener ruta absoluta del archivo
+	def open_file(file_relative_path:str, mode:open_modes='a', encoding:str='utf-8') -> Union[IO, None]:
 		__file_path = FileManager.get_abs_path(file_relative_path)
-
-		__file_opened:Union[TextIOWrapper, None] = None
-
-		# Intenta abrir el archivo en modo "append"
-		try: __file_opened = open(__file_path, mode=mode, encoding=encoding)
-		# Reproduce la excepción registrada en caso de error
+		__file_opened:Union[IO, None] = None
+		try: __file_opened = Path(__file_path).open(mode=mode, encoding=encoding)
 		except Exception as e: raise e
-
 		return __file_opened
 
 	@staticmethod
 	def write_plain_text_file(file_path:str, message:str) -> None:
 		try:
-			# Se intenta esclarecer la ruta y abrir el archivo
-			__file_opened: Union[TextIOWrapper, None] = FileManager.open_file(file_path)
-
-			# Se intenta escribir el mensaje (Si hay archivo)
-			if __file_opened is not None: __file_opened.write(str(message))
-			__file_opened.close()
+			__file_opened: Union[IO, None] = FileManager.open_file(file_path)
+			if __file_opened is not None:
+				__file_opened.write(str(message))
+				__file_opened.close()
+			else:
+				raise FileNotFoundError(f"File referenced don't exists: {file_path}")
 		except Exception as e: raise e
 
 	@staticmethod
