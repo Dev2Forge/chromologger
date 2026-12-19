@@ -37,7 +37,7 @@ Visit: [chromologger](https://docs.dev2forge.is-a.software/chromologger)
 """
 # TODO: Allow to user modify key generation params
 import inspect
-from typing import Union, IO, Any,
+from typing import Union, IO, Any
 from chromolog import Print
 from .utils.files_manager import FileManager
 from .utils.utils import Utils, log_types
@@ -47,12 +47,13 @@ __author__ = "tutosrive"
 current_path: str = FileManager.get_abs_dir(__file__)
 
 class Logger:
-    def __init__(self, log_file_name: str = 'log.log', encoding: str = 'utf-8', is_debug: bool = True) -> None:
+    def __init__(self, log_file_name: str = 'log.log', env_file: str = '.env.example', encoding: str = 'utf-8', is_debug: bool = True) -> None:
         Utils().set_is_debug_mode(is_debug=is_debug)
         self.__self_info()
         Print().warn_bg('If you install "chromologger[crypt]", PLEASE keep your ".env" with backup always, if you lost it, NEVER COULD RECOVERY YOUR ENCRYPTED LOGS. NEVER!!!')
         self.log_file_name: str = log_file_name
         self.__encoding: str = encoding
+        self.__env_file: str = env_file
         self.caller_script = FileManager.get_abs_dir(inspect.currentframe().f_back.f_code.co_filename)
         self.path: str = f'{self.caller_script}/{self.log_file_name}' if log_file_name == 'log.log' else FileManager.get_abs_path(log_file_name)
         self.file: Union[IO, None] = self.__open()
@@ -93,7 +94,7 @@ class Logger:
             if not kwargs['encrypt_data']: raise Exception('Try call again')
             __file: str = Utils.format_filename_to_env(self.log_file_name)
             __msg: str = Utils.format_msg(msg, log_type)
-            __encrypted: str = kwargs['encrypt_data'](filename=__file, encoding=self.__encoding, msg=__msg)
+            __encrypted: str = kwargs['encrypt_data'](filename=__file, encoding=self.__encoding, msg=__msg, env_file=self.__env_file)
             if self.file: self.file.writelines([f'{__encrypted}\n'])
             else: raise FileNotFoundError(f'Make sure that {self.path} exists')
         except Exception as e: Utils.internal_log(current_path, e)
@@ -103,7 +104,7 @@ class Logger:
     def log_decrypt_msg(self, msg: str, decrypt_file_name: str, **kwargs) -> None:
         try:
             if not kwargs['decrypt_data']: raise Exception('Try call again')
-            __decrypted: str = kwargs['encrypt_data'](filename=self.log_file_name, encoding=self.__encoding, msg=msg)
+            __decrypted: str = kwargs['encrypt_data'](filename=self.log_file_name, encoding=self.__encoding, msg=msg, env_file=self.__env_file)
             __decrypted_file: str = FileManager.get_abs_path(decrypt_file_name)
             __decrypted = f'{__decrypted}\n'.replace('\n\n', '\n')
             FileManager.write_plain_text_lines(__decrypted_file, [__decrypted])
@@ -122,7 +123,7 @@ class Logger:
             __encrypted_data: list[str] = __encrypted_file.readlines()
             for line in __encrypted_data:
                 __line: str = line
-                if not line.startswith('['): __line = kwargs['decrypt_data'](filename=__encrypted_filename, encoding=self.__encoding, msg=line)
+                if not line.startswith('['): __line = kwargs['decrypt_data'](filename=__encrypted_filename, encoding=self.__encoding, msg=line, env_file=self.__env_file)
                 __decrypted.append(f'{__line}\n'.replace('\n\n', '\n'))
             FileManager.write_plain_text_lines(__decrypted_file, __decrypted, mode='w')
         except Exception as e: Utils.internal_log(current_path, e)

@@ -4,11 +4,14 @@
 
 <div align="center" style="display: flex; align-items: center; justify-content: center; margin: 10px 0; gap: 10px; max-height: 48px; height: 48px;">
   <a href="https://github.com/sponsors/tutosrive" target="_blank">
-  <img src="https://img.shields.io/badge/Sponsor-%F0%9F%92%96%20Dev2Forge-blue?style=for-the-badge&logo=github" alt="Sponsor me on GitHub">
+  <img src="https://img.shields.io/badge/Sponsor-tutosrive-blue?style=for-the-badge&logo=github" alt="Sponsor me on GitHub">
 </a>
-  <a href="https://ko-fi.com/D1D61GNZR1" target="_blank">
-  <img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Sponsor me on Ko-Fi">
-</a>
+  <a href="https://www.buymeacoffee.com/tutosrive">
+    <img 
+      src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=☕&slug=tutosrive&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" 
+      style="height: 30px; width: auto; object-fit: contain; border-radius: 6px;" 
+      alt="Buy me a coffee button">
+  </a>
 </div>
 
 ---
@@ -30,307 +33,135 @@
 ```shell
 pip install chromologger
 ```
+
+> To support log encription
+> ```shell
+> pip install chromologger[crypt]
+> ```
+
 ---
 Check This:
 
 <a href="https://mintlify.wiki/Dev2Forge/chromologger"><img height="250" alt="image" src="https://github.com/user-attachments/assets/5444894c-35f0-4abe-a9bf-6f257825dfc9" /></a>
-
 ---
 
-> ### Visite [chromologger](https://docs.dev2forge.software/chromologger/) para más documentación
+> Linux Commands - Android app, reference for +1900 commands, check in: <div align="center"><a href="https://play.google.com/store/apps/details?id=com.srm.whysudo.pro"><img src="https://cdn.jsdelivr.net/gh/tutosrive/images-projects-srm-trg@main/others/whysudo/v1/playstore-getin.svg" height="40" /></a></div>
+>
+> <div align="center">
+> <img src="https://cdn.jsdelivr.net/gh/tutosrive/images-projects-srm-trg@main/others/whysudo/v1/mc-main.webp" height="200"/>
+> <img src="https://cdn.jsdelivr.net/gh/tutosrive/images-projects-srm-trg@main/others/whysudo/v1/mc-search.webp" height="200"/>
+> <img src="https://cdn.jsdelivr.net/gh/tutosrive/images-projects-srm-trg@main/others/whysudo/v1/mc-allcommands.webp" height="200"/>
+</div>
 
-> Descarga nuestro nuevo proyecto: [`pip install bridgex`](https://github.com/Dev2Forge/bridgex)
-> <div align="center"><img src="https://cdn.jsdelivr.net/gh/tutosrive/images-projects-srm-trg@main/dev2forge/logos/bridgex-v0.1.0.webp" width="200"></div>
+"**Chromologger**" is an micro-module to write your logs structured in a single line, allow to you save simple logs (`info`, `error`, `result`, e.t.c.) and now in release `>=0.2.0` you can encrypt every single line of your log file and save the encryption key in your `.env` file.
 
-"**Chromologger**" es un módulo avanzado de logging diseñado para facilitar la creación de registros (_logs_) profesionales en aplicaciones desarrolladas con **Python**. Proporciona una solución completa y fácil de usar para documentar eventos, excepciones y actividades del sistema, mejorando significativamente la capacidad de monitoreo, debugging y mantenimiento del código.
+## Main features
 
-## 🚀 Características Principales
+- **Automatic logging** - Every single one log have this format `[{LOG_TYPE}][{time.now}] {msg}`
+- **Exception manage** - Complete Traceback with file, line and description error 
+- **Log files ordered** - Support various levels of log, like `info`, `error`, `result`, e.t.c.
+- **Automatic path manage** - Detect the file which call the log function (to get traceback)
+- **Simple API** - Simple to use in any project with minium dependencies (just [`python-dotenv`](https://pypi.org/project/python-dotenv/) and [cryptography](https://pypi.org/project/cryptography/) in `[crypt]` install)
 
-- **Logging automático con timestamps precisos** - Cada registro incluye fecha y hora con microsegundos
-- **Manejo inteligente de excepciones** - Traceback completo con archivo, línea y descripción
-- **Archivos de log organizados** - Soporte para múltiples niveles (INFO, ERROR, etc.)
-- **Integración con chromolog** - Salida colorizada en consola para mejor visualización
-- **Gestión automática de rutas** - Detección inteligente del directorio del script llamador
-- **Sistema de logging interno** - Debug y mantenimiento del propio módulo
-- **API simple e intuitiva** - Fácil implementación en cualquier proyecto
+### Log format example
 
-## 📦 Instalación
-
-```bash
-# Instalar chromologger
-pip install chromologger
-
-# Instalar dependencia (si no se instala automáticamente)  
-pip install chromolog==0.2.5
+**Descriptive message:**
+```shell
+[INFO][2025-01-06 19:52:08.636560] - App started successfully
 ```
 
-## 🔧 Uso Rápido
-
-### Uso Básico
-```python
-from chromologger import Logger
-
-# Crear logger (archivo por defecto: log.log en directorio del script)
-logger = Logger()
-
-# Registrar mensaje informativo
-logger.log('Aplicación iniciada correctamente')
-
-# Registrar excepción
-try:
-    resultado = 10 / 0
-except Exception as e:
-    logger.log_e(e)
-
-# Cerrar logger (liberar recursos)
-logger.close()
-```
-
-### Uso Avanzado
-```python
-from chromologger import Logger
-import os
-
-# Crear directorio si no existe
-os.makedirs('./logs', exist_ok=True)
-
-# Logger con archivo personalizado
-app_logger = Logger('./logs/mi_aplicacion.log')
-
-# Registrar diferentes tipos de eventos
-app_logger.log('Sistema iniciado')
-app_logger.log({'evento': 'login', 'usuario': 'admin'})
-app_logger.log(f'Procesados 150 elementos')
-
-# Manejo de errores
-try:
-    with open('archivo_inexistente.txt', 'r') as f:
-        contenido = f.read()
-except FileNotFoundError as e:
-    app_logger.log_e(e)  # Registra traceback completo
-
-app_logger.close()
-```
-
-## 📋 Formato de Registro
-
-Los registros se almacenan con formato estructurado y timestamps precisos:
-
-**Mensaje informativo:**
-```
-[INFO][2025-01-06 19:52:08.636560] - Aplicación iniciada correctamente
-```
-
-**Registro de excepción:**
-```
+**Exception log:**
+```shell
 [ERROR][2025-01-06 19:52:08.636560] - Exception: FileNotFoundError - File: c:\Users\app\main.py - ErrorLine: 35 - Message: [Errno 2] No such file or directory: './data/config.json'
 ```
 
-## 🔧 API Documentación
-
-### Clase Logger
-
-#### Constructor
-```python
-Logger(log_file_name: str = 'log.log')
-```
-- **log_file_name** (str, opcional): Nombre o ruta del archivo de log
-  - Si es `'log.log'`: Se crea en el directorio del script llamador
-  - Si es otra ruta: Se respeta la ubicación especificada
-
-#### Métodos Públicos
-
-##### 🗒️ log(msg: any) → None
-Registra mensajes informativos generales con nivel INFO y timestamp automático.
-
-- **Parámetros**: `msg` - Mensaje a registrar (acepta cualquier tipo de dato)
-- **Características**: Conversión automática a string, timestamp con microsegundos
-
-##### ⚠️ log_e(e: Exception) → None
-Registra excepciones con información detallada de traceback.
-
-- **Parámetros**: `e` - Instancia de Exception o subclases
-- **Información incluida**: Tipo de excepción, archivo, línea, mensaje completo
-
-##### 🔒 close() → bool
-Cierra el archivo de log y libera recursos del sistema.
-
-- **Retorna**: `True` si se cerró exitosamente, `False` en caso contrario
-
-## 🔥 Ejemplos Avanzados
-
-### Aplicación Web con Logging Completo
-```python
-from chromologger import Logger
-from datetime import datetime
-import os
-
-# Configurar logging por fecha
-log_dir = './logs'
-os.makedirs(log_dir, exist_ok=True)
-app_logger = Logger(f'{log_dir}/app_{datetime.now().strftime("%Y%m%d")}.log')
-
-class WebApplication:
-    def __init__(self):
-        app_logger.log('Inicializando aplicación web')
-    
-    def handle_request(self, user_id, endpoint):
-        try:
-            app_logger.log(f'Usuario {user_id} accediendo a {endpoint}')
-            # ... lógica de procesamiento ...
-            app_logger.log(f'Request procesado exitosamente para {user_id}')
-        except Exception as e:
-            app_logger.log_e(e)
-            app_logger.log(f'Error procesando request de usuario {user_id}')
-    
-    def shutdown(self):
-        app_logger.log('Cerrando aplicación web')
-        app_logger.close()
+**Encrypted log:**
+```plain
+gAAAAABrJsDd7EWAUDcvv0XmGk0PZxZH48Xp4fq84slNp7NVKUh6OUxtA5O9_CKqRePaTSjYrLJwlOzmfjlgrjDoAPz4WkVCjKXZbC9dgFYYA7ZF0NpH4taC4y0m0NzFBzh_XpNCEIAV9VubeedIOXoocUu8GuZCXc3FHYfoF4w1ESZPYlgwtVCed-m5G9rficT0yazBwW-Pqp9fXnSIisnufRVoVsQyhA==
 ```
 
-### Sistema de Monitoreo con Múltiples Loggers
-```python
-from chromologger import Logger
+And how looks decrypted, what message said?: `[INFO][2026-12-19 12:37:33.678357] - App Started, my password is 123@ksdisdjsdl--=934834**7^*%$#`
 
-# Diferentes loggers para diferentes propósitos
-access_logger = Logger('./logs/access.log')
-error_logger = Logger('./logs/errors.log')
-performance_logger = Logger('./logs/performance.log')
+**YEAH, now you can save your logs so secure, with encription**
 
-def monitor_system():
-    try:
-        access_logger.log('Sistema de monitoreo iniciado')
-        # ... trabajo del sistema ...
-        performance_logger.log('Operación completada en 2.5 segundos')
-    except Exception as e:
-        error_logger.log_e(e)
-    finally:
-        # Cerrar todos los loggers
-        for logger in [access_logger, error_logger, performance_logger]:
-            logger.close()
+## API Quick Docs
+
+#### Constructor instance
+```py
+Logger.__init__(log_file_name: str = 'log.log', env_file: str = '.env.example', encoding: str = 'utf-8', is_debug: bool = True)
 ```
 
-## ⚙️ Características Técnicas
+- **log_file_name** (str, opcional): Path where you save your logs (relative or absolute path)
+- **env_file**: Just used if you use `encrypted` methods, is the path of your `.env` file (to save encryption password)
+- **encoding**: Just used if you use `encrypted` methods, is the `.env` encoding
+- **is_debug**: To enable/disable `chromologger` module internal logs
 
-### Formato de Timestamp
-- **Precisión**: Microsegundos para debugging detallado
-- **Formato**: `YYYY-MM-DD HH:MM:SS.microseconds`
+### log(msg: any) → None
+Log with `INFO` level
 
-### Niveles de Log
-- **[INFO]** - Mensajes informativos generales
-- **[ERROR]** - Excepciones y errores del sistema
-- **Futuros**: WARNING, DEBUG, CRITICAL
+### log_e(e: Exception) → None
+Log with `exception` level
 
-### Gestión de Rutas
-- **Detección automática**: Identifica el directorio del script llamador
-- **Rutas relativas**: Soporte completo para `./logs/app.log`
-- **Rutas absolutas**: Compatible con rutas completas del sistema
-- **Creación automática**: El archivo se crea si no existe
+### log_encrypt(msg: Any, log_type: log_types = 'info', **kwargs) → None
+Log with `{log_type}` level, encrypt your `msg` and save the encription password to
 
-## 🔧 Solución de Problemas
+### close() → bool
+Close the log file
 
-### Errores Comunes
+## Formats
 
-**1. FileNotFoundError al crear el logger**
+### Timestamp
+- **Format**: `YYYY-MM-DD HH:MM:SS.microseconds`
+
+### Log levels
+- **info**: General log
+- **error**: Exception logs
+- **warn**: Warning messages
+- **success**: Operation completed log
+- **result**: Result from an operation
+- **test**: Use as you want
+
+### File paths manage
+- **Automatic detection**: Identify the script calle path
+- **Relative paths**: Complete support for `./logs/app.log`
+- **Absolute paths**: Absolute paths from your system
+
+### Folder should to exists
+
+**If you get an `FileNotFoundError`**
 ```python
-# ❌ Error: directorio no existe
-logger = Logger('./logs_inexistentes/app.log')
+# Error: Dir don't exist
+logger = Logger('./logs_inexistent/app.log')
 
-# ✅ Solución: crear directorio primero
+# Make before the directory
 import os
 os.makedirs('./logs', exist_ok=True)
 logger = Logger('./logs/app.log')
 ```
 
-**2. Verificar inicialización correcta**
-```python
-logger = Logger()
-if hasattr(logger, 'file') and logger.file != -1:
-    logger.log('Logger funcionando correctamente')
-else:
-    print('Error: Logger no se inicializó correctamente')
-```
+## Future feature ._.
 
-## ✨ Mejores Prácticas
+- Context managers (with statement)
+- Custom log format
 
-### 1. Organización de Logs
-```python
-from datetime import datetime
+## Folder resources
 
-# Por fecha
-date_str = datetime.now().strftime("%Y%m%d")
-logger = Logger(f'./logs/app_{date_str}.log')
+- **[Complete Docs](https://docs.dev2forge.software/chromologger/)** - Advanced docs examples and explanations
+- **[PyPI Package](https://pypi.org/project/chromologger/)** - Package and vesions information
+- **[GitHub Repository](https://github.com/Dev2Forge/chromologger)** - Source code
+- **[Changelog](https://github.com/Dev2Forge/chromologger/blob/main/CHANGELOG.md)** - History of changes across versions
 
-# Por funcionalidad
-auth_logger = Logger('./logs/authentication.log')
-db_logger = Logger('./logs/database.log')
-api_logger = Logger('./logs/api_requests.log')
-```
+## Contributions
+¡Contributions are welcome!:
 
-### 2. Manejo de Recursos
-```python
-# Patrón recomendado
-def process_data():
-    logger = Logger('data_processing.log')
-    try:
-        logger.log('Iniciando procesamiento')
-        # ... procesamiento ...
-        logger.log('Procesamiento completado')
-    except Exception as e:
-        logger.log_e(e)
-    finally:
-        logger.close()
-```
+1. Create an [Issue](https://github.com/Dev2Forge/chromologger/issues) if you find bugs
+2. Make a [Pull Request](https://github.com/Dev2Forge/chromologger/pulls) with features or improvements
+3. Share feedback in [Discussions](https://github.com/Dev2Forge/chromologger/discussions)
 
-### 3. Logging Informativo vs Errores
-```python
-# ✅ Usar log() para eventos normales
-logger.log('Usuario autenticado exitosamente')
-logger.log('Base de datos conectada')
-logger.log('Archivo procesado: 150 registros')
+## Licence
 
-# ✅ Usar log_e() solo para excepciones
-try:
-    # operación riesgosa
-    pass
-except Exception as e:
-    logger.log_e(e)  # Información completa de traceback
-```
-
-## 🚀 Próximas Características
-
-- 🔄 Soporte para múltiples niveles de log (WARNING, DEBUG, CRITICAL)
-- 🔄 Context managers (with statement)
-- 🔄 Rotación automática de archivos por tamaño/fecha
-- 🔄 Configuración de formato personalizada
-- 🔄 Filtros de log por nivel
-- 🔄 Exportación a JSON/CSV
-
-## 📚 Recursos y Documentación
-
-- **[Documentación Completa](https://docs.dev2forge.software/chromologger/)** - Guía completa con ejemplos avanzados
-- **[PyPI Package](https://pypi.org/project/chromologger/)** - Información del paquete y versiones
-- **[GitHub Repository](https://github.com/Dev2Forge/chromologger)** - Código fuente y contribuciones
-- **[Changelog](https://github.com/Dev2Forge/chromologger/blob/main/CHANGELOG.md)** - Historial de versiones y cambios
-
-## 🤝 Contribuir
-
-¡Las contribuciones son bienvenidas! Si encuentras algún problema o tienes sugerencias:
-
-1. Crea un [Issue](https://github.com/Dev2Forge/chromologger/issues) para reportar bugs
-2. Envía un [Pull Request](https://github.com/Dev2Forge/chromologger/pulls) con mejoras
-3. Comparte feedback en las [Discussions](https://github.com/Dev2Forge/chromologger/discussions)
-
-## 📄 Licencia
-
-Este proyecto está bajo la licencia MIT. Consulta el archivo [LICENSE](https://raw.githubusercontent.com/tutosrive/chromologger/main/LICENSE) para más detalles.
-
-## 🙏 Agradecimientos
-
-Desarrollado por [Tutos Rive](https://github.com/tutosrive) con ❤️ para la comunidad Python.
+Under MIT licence. Check [LICENSE](https://raw.githubusercontent.com/tutosrive/chromologger/main/LICENSE).
 
 ---
 
-> **¿Te gusta chromologger?** ⭐ ¡Dale una estrella en GitHub y compártelo!
-
-> **Nuevo proyecto:** Descarga [`bridgex`](https://github.com/Dev2Forge/bridgex) - Nuestro último proyecto para desarrollo avanzado
+Developed by [tutosrive](https://github.com/tutosrive) with ❤️ for Python community. (check [Why Sudo?](https://play.google.com/store/apps/details?id=com.srm.whysudo.pro))
