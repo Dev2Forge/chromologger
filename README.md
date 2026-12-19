@@ -8,8 +8,8 @@
 </a>
   <a href="https://www.buymeacoffee.com/tutosrive">
     <img 
-      src="https://cdn.jsdelivr.net/gh/tutosrive/images-projects-srm-trg@main/others/bmc-button.svg" 
-      style="height: 30px; width: auto; object-fit: contain; border-radius: 6px;" 
+      src="https://cdn.jsdelivr.net/gh/tutosrive/images-projects-srm-trg@main/others/bmc-button.svg"
+      style="height: 30px; width: 110px; object-fit: contain; border-radius: 6px;" 
       alt="Buy me a coffee button">
   </a>
 </div>

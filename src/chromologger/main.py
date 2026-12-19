@@ -1,4 +1,4 @@
-# v0.2.0.pre1
+# v0.2.0
 """chromologger - Advanced logging module for Python.
 
 This module provides a complete and easy-to-use solution for logging...
@@ -17,7 +17,7 @@ Requirements:
     - chromolog==0.2.5 (For colorized output on console)
 
 Version:
-    - v0.2.0.pre1: Add feature to encrypt logs to sensitive data
+    - v0.2.0: Add feature to encrypt logs to sensitive data
 
 Example:
     >>> from chromologger import Logger
@@ -42,7 +42,7 @@ from chromolog import Print
 from .utils.files_manager import FileManager
 from .utils.utils import Utils, log_types
 
-__version__ = "0.2.0.pre1"
+__version__ = "0.2.0"
 __author__ = "tutosrive"
 current_path: str = FileManager.get_abs_dir(__file__)
 
