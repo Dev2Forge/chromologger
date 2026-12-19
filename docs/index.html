@@ -7,20 +7,20 @@
   <!-- Primary Meta Tags -->
   <title>CHROMOLOGGER | Módulo de python CHROMOLOGGER para gestionar registros de ejecución</title>
   <meta name="title" content="CHROMOLOGGER | Módulo de python CHROMOLOGGER para gestionar registros de ejecución" />  
-  <meta name="description" content="Almacene los registros de ejecución en un archivo (.log, .txt, ...), permite guardar registros de `Excepciones` detalladas al igual que información de la ejecución, ¡Usted decide que almacenar!" />
+  <meta name="description" content="Almacene los registros de ejecución en un archivo (.log, .txt, ...). Desde la 0.2 puede cifrar cada línea del log y guardar la clave en su archivo .env. Permite excepciones detalladas e información de la ejecución." />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tutosrive.github.io/chromologger/" />
   <meta property="og:title" content="CHROMOLOGGER | Módulo de python CHROMOLOGGER para gestionar registros de ejecución" />
-  <meta property="og:description" content="Almacene los registros de ejecución en un archivo (.log, .txt, ...), permite guardar registros de `Excepciones` detalladas al igual que información de la ejecución, ¡Usted decide que almacenar!"" />
+  <meta property="og:description" content="Almacene los registros de ejecución en un archivo (.log, .txt, ...). Desde la 0.2 puede cifrar cada línea del log y guardar la clave en su archivo .env." />
   <meta property="og:image" content="https://cdn.jsdelivr.net/gh/tutosrive/images-projects-srm-trg@main/modules/chromologger-webpage.png" />
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://tutosrive.github.io/chromologger/" />
   <meta property="twitter:title" content="CHROMOLOGGER | Módulo de python CHROMOLOGGER para gestionar registros de ejecución" />
-  <meta property="twitter:description" content="Almacene los registros de ejecución en un archivo (.log, .txt, ...), permite guardar registros de `Excepciones` detalladas al igual que información de la ejecución, ¡Usted decide que almacenar!"" />
+  <meta property="twitter:description" content="Almacene los registros de ejecución en un archivo (.log, .txt, ...). Desde la 0.2 puede cifrar cada línea del log y guardar la clave en su archivo .env." />
   <meta property="twitter:image" content="https://cdn.jsdelivr.net/gh/tutosrive/images-projects-srm-trg@main/modules/chromologger-webpage.png" />
   
   <link rel="shortcut icon"
@@ -92,12 +92,25 @@
     mejorando significativamente la capacidad de
     monitoreo, debugging y
     mantenimiento del código.
+    Desde la versión <strong>0.2.0</strong> también puede <strong>cifrar cada línea</strong> del archivo de log y guardar la clave de cifrado en su archivo <code>.env</code>.</p>
+
+  <h2 id="novedades-0-2">✨ Novedades de la 0.2.0</h2>
+  <p>La versión <strong>0.2.0</strong> (2026-12-19) añade cifrado de logs y más niveles de registro. El changelog resume el cambio así:</p>
+  <ul class="f-ul">
+    <li><strong>Cifrado de logs</strong> - Métodos para cifrar y descifrar mensajes o archivos completos</li>
+    <li><strong>Niveles de log</strong> - <code>info</code>, <code>error</code>, <code>warn</code>, <code>success</code>, <code>result</code> y <code>test</code></li>
+    <li><strong>Instalación opcional</strong> - El cifrado se activa con <code>pip install chromologger[crypt]</code></li>
+  </ul>
+  <blockquote>
+    <p>🔐 <strong>Importante</strong>: si usa <code>chromologger[crypt]</code>, conserve siempre un respaldo de su archivo <code>.env</code>. Si pierde la clave, no podrá recuperar los logs cifrados.</p>
+  </blockquote>
 
   <h3>🚀 Características Principales</h3>
   <ul class="f-ul">
     <li><strong>Logging automático con timestamps precisos</strong> - Cada registro incluye fecha y hora con microsegundos</li>
     <li><strong>Manejo inteligente de excepciones</strong> - Traceback completo con archivo, línea y descripción</li>
-    <li><strong>Archivos de log organizados</strong> - Soporte para múltiples niveles (INFO, ERROR, etc.)</li>
+    <li><strong>Archivos de log organizados</strong> - Soporte para múltiples niveles (INFO, ERROR, WARN, SUCCESS, RESULT, TEST)</li>
+    <li><strong>Cifrado de logs (0.2.0)</strong> - Cada línea sensible se guarda cifrada; la clave queda en el archivo <code>.env</code></li>
     <li><strong>Integración con chromolog</strong> - Salida colorizada en consola para mejor visualización</li>
     <li><strong>Gestión automática de rutas</strong> - Detección inteligente del directorio del script llamador</li>
     <li><strong>Sistema de logging interno</strong> - Debug y mantenimiento del propio módulo</li>
@@ -107,7 +120,8 @@
   <pre>Requerimientos:
 - <span class="spn-blue">chromolog==0.2.5</span> <span class="spn-green"># Para salida colorizada en consola</span>
 - <span class="spn-green"># pip install chromolog</span>
-- <span class="spn-green"># pip install chromologger</span></pre>
+- <span class="spn-green"># pip install chromologger</span>
+- <span class="spn-blue">cryptography</span> y <span class="spn-blue">python-dotenv</span> <span class="spn-green"># Solo si usa cifrado: pip install chromologger[crypt]</span></pre>
 
   <h3>
     <p>📋 Formato de registro detallado</p>
@@ -116,11 +130,22 @@
 <span class="spn-red">[ERROR]</span><span class="spn-green">[2025-01-06 19:52:08.636560]</span> - <span class="spn-blue">Exception</span>: <span class="spn-red">FileNotFoundError</span> - <span class="spn-blue">File</span>: <span class="spn-yellow">c:\Users\srm\Desktop\app\main.py</span> - <span class="spn-blue">ErrorLine</span>: 35 - <span class="spn-blue">Message</span>: <span class="spn-red">[Errno 2]</span> <span class="spn-red">No such file or directory</span>: <span class="spn-yellow">'./data/config.json'</span>
 </pre>
 
+  <h3>🔒 Registro cifrado (0.2.0)</h3>
+  <p>Con <code>log_crypt()</code> la línea se guarda cifrada. En el archivo solo verá un token como este:</p>
+  <pre>gAAAAABrJsDd7EWAUDcvv0XmGk0PZxZH48Xp4fq84slNp7NVKUh6OUxtA5O9_CKqRePaTSjYrLJwlOzmfjlgrjDoAPz4WkVCjKXZbC9dgFYYA7ZF0NpH4taC4y0m0NzFBzh_XpNCEIAV9VubeedIOXoocUu8GuZCXc3FHYfoF4w1ESZPYlgwtVCed-m5G9rficT0yazBwW-Pqp9fXnSIisnufRVoVsQyhA==
+</pre>
+  <p>Al descifrarlo, el mensaje original queda así:</p>
+  <pre><span class="spn-blue">[INFO]</span><span class="spn-green">[2026-12-19 12:37:33.678357]</span> - <span class="spn-yellow">App Started, my password is 123@ksdisdjsdl--=934834**7^*%$#</span>
+</pre>
+
   <h2 id="instalación-y-uso-rápido">🔧 Instalación y Uso Rápido</h2>
   
   <h3>Instalación</h3>
   <pre><code class="language-bash"># Instalar chromologger
 pip install chromologger
+
+# Instalar con soporte de cifrado (0.2.0)
+pip install chromologger[crypt]
 
 # Instalar dependencia (si no se instala automáticamente)
 pip install chromolog==0.2.5
@@ -174,13 +199,53 @@ app_logger.close()
     </p>
   </blockquote>
 
+  <h2 id="cifrado-de-logs">🔐 Cifrado de logs (0.2.0)</h2>
+  <p>Para cifrar necesita instalar el extra <code>crypt</code>. Chromologger genera una clave Fernet, la guarda en el archivo indicado por <code>env_file</code> (por defecto <code>.env.example</code>) y cifra cada mensaje antes de escribirlo.</p>
+
+  <h3>Ejemplo 1: cifrar un mensaje sensible</h3>
+  <pre><code class="language-py"><span class="hljs-keyword">from</span> chromologger <span class="hljs-keyword">import</span> Logger
+
+<span class="hljs-comment"># Requiere: pip install chromologger[crypt]</span>
+logger = Logger(<span class="hljs-string">'secure.log'</span>, env_file=<span class="hljs-string">'.env.example'</span>)
+
+<span class="hljs-comment"># El mensaje se formatea y luego se cifra antes de escribirlo</span>
+logger.log_crypt(<span class="hljs-string">'App Started, my password is 123@ksdisdjsdl--=934834**7^*%$#'</span>)
+logger.log_crypt(<span class="hljs-string">'Token renovado para el usuario admin'</span>, log_type=<span class="hljs-string">'success'</span>)
+
+logger.close()
+</code></pre>
+  <p><strong>📄 Resultado en <code>secure.log</code></strong> (cada línea queda como un token cifrado):</p>
+  <pre>gAAAAABrJvm3k2ln1zy_8MqBgTNotYCrvZlKYX0bMGNYcIapGkPjsD06m-LvT-QU2KZDU7NqdJHI9lC0DEZ3f8ASfkO4VDGfYeakSqFqnCodL1iMCgroRePCVfcJtLaE2lgOFTjcFLjVnew1_jKL-BJCiIGyD3aFaHsYC6pRrwLxifl2eU7iTiBqMIfmqHh33harX8pMaoRKPBOgEbUspVItVpFXqml9uQ==
+gAAAAABrJvm3B-4zFSpIJhor9Cb39VmJfzx_I6JHKUzEHZ2ybg_-KTBah6352h9tWRN_0gi_dAid4oNFgK_P5jNeNmONOb3J_slrI_Ku_YJ-JM1pYjpF4jFwuxu7j35xkCtw9Jyznadnu-vMOBiFK_sK-JJfjvjmDxCkOGOtE8ITu6QcScAYty4=
+</pre>
+  <p>La clave se guarda en el archivo <code>.env</code> con un nombre derivado del log, por ejemplo <code>LOG_FILE_ENCRYPT_PASS_SECURE</code>.</p>
+
+  <h3>Ejemplo 2: descifrar el archivo completo</h3>
+  <pre><code class="language-py"><span class="hljs-keyword">from</span> chromologger <span class="hljs-keyword">import</span> Logger
+
+<span class="hljs-comment"># Use el mismo archivo de log y el mismo .env que al cifrar</span>
+logger = Logger(<span class="hljs-string">'secure.log'</span>, env_file=<span class="hljs-string">'.env.example'</span>)
+
+<span class="hljs-comment"># Lee secure.log, descifra las líneas cifradas y escribe el texto plano</span>
+logger.log_decrypt_file(<span class="hljs-string">'secure.decrypted.log'</span>)
+
+logger.close()
+</code></pre>
+  <p><strong>📄 Resultado en <code>secure.decrypted.log</code></strong>:</p>
+  <pre><span class="spn-blue">[INFO]</span><span class="spn-green">[2026-12-19 12:37:33.678357]</span> - <span class="spn-yellow">App Started, my password is 123@ksdisdjsdl--=934834**7^*%$#</span>
+<span class="spn-blue">[SUCCESS]</span><span class="spn-green">[2026-12-19 12:37:33.812004]</span> - <span class="spn-yellow">Token renovado para el usuario admin</span>
+</pre>
+  <blockquote>
+    <p>💡 <strong>Tip</strong>: las líneas que ya empiezan por <code>[</code> se copian tal cual. Así puede mezclar logs en claro (<code>log()</code>, <code>log_e()</code>) con líneas cifradas (<code>log_crypt()</code>) y descifrar solo lo que haga falta.</p>
+  </blockquote>
+
   <h2 id="documentación-de-la-api">📚 Documentación de la API</h2>
 
   <h3>Clase Logger</h3>
   <p>La clase principal que gestiona todos los registros con timestamps automáticos y manejo de excepciones.</p>
 
   <h4>Constructor</h4>
-  <pre><code class="language-py">Logger(log_file_name: str = <span class="hljs-string">'log.log'</span>)
+  <pre><code class="language-py">Logger(log_file_name: str = <span class="hljs-string">'log.log'</span>, env_file: str = <span class="hljs-string">'.env.example'</span>, encoding: str = <span class="hljs-string">'utf-8'</span>, is_debug: bool = <span class="hljs-literal">True</span>)
 </code></pre>
   <ul class="f-ul">
     <li><strong>Parámetros</strong>:
@@ -191,6 +256,9 @@ app_logger.close()
             <li>Si es otra ruta: Se respeta la ubicación especificada</li>
           </ul>
         </li>
+        <li><code>env_file</code> (str, opcional): Ruta del archivo <code>.env</code> donde se guarda la clave de cifrado. Solo se usa con los métodos cifrados.</li>
+        <li><code>encoding</code> (str, opcional): Codificación del archivo <code>.env</code>. Solo se usa con los métodos cifrados.</li>
+        <li><code>is_debug</code> (bool, opcional): Activa o desactiva los mensajes internos de Chromologger en consola.</li>
       </ul>
     </li>
   </ul>
@@ -270,6 +338,42 @@ logger.log([<span class="hljs-string">'evento1'</span>, <span class="hljs-string
   <pre><span class="spn-red">[ERROR]</span><span class="spn-green">[2025-01-06 20:21:30.744693]</span> - <span class="spn-blue">Exception</span>: <span class="spn-red">FileNotFoundError</span> - <span class="spn-blue">File</span>: <span class="spn-yellow">c:\Users\srm\Desktop\app\main.py</span> - <span class="spn-blue">ErrorLine</span>: 15 - <span class="spn-blue">Message</span>: <span class="spn-yellow">[Errno 2] No such file or directory: 'archivo_inexistente.txt'</span>
 <span class="spn-red">[ERROR]</span><span class="spn-green">[2025-01-06 20:21:30.756123]</span> - <span class="spn-blue">Exception</span>: <span class="spn-red">ZeroDivisionError</span> - <span class="spn-blue">File</span>: <span class="spn-yellow">c:\Users\srm\Desktop\app\main.py</span> - <span class="spn-blue">ErrorLine</span>: 19 - <span class="spn-blue">Message</span>: <span class="spn-yellow">division by zero</span>
 </pre>
+
+  <h3>🔐 log_crypt(msg: Any, log_type: log_types = 'info') → None</h3>
+  <p>Registra un mensaje con el nivel indicado, lo cifra y escribe el token en el archivo de log. Requiere <code>pip install chromologger[crypt]</code>.</p>
+  <ul class="f-ul">
+    <li><strong>Parámetros</strong>:
+      <ul>
+        <li><code>msg</code> (any): Mensaje a cifrar. Acepta strings, números, diccionarios, listas, etc.</li>
+        <li><code>log_type</code> (str, opcional): Nivel del registro. Valores: <code>info</code>, <code>error</code>, <code>warn</code>, <code>success</code>, <code>result</code>, <code>test</code>.</li>
+      </ul>
+    </li>
+    <li><strong>Características</strong>:
+      <ul>
+        <li>Formatea el mensaje como <code>[{NIVEL}][{timestamp}] - {msg}</code> y luego lo cifra</li>
+        <li>Genera la clave Fernet la primera vez y la guarda en <code>env_file</code></li>
+        <li>Si falta el extra <code>crypt</code>, lanza <code>ModuleNotFoundError</code></li>
+      </ul>
+    </li>
+  </ul>
+  <pre><code class="language-py">logger = Logger(<span class="hljs-string">'secure.log'</span>, env_file=<span class="hljs-string">'.env.example'</span>)
+logger.log_crypt(<span class="hljs-string">'Credenciales cargadas desde el vault'</span>)
+logger.log_crypt(<span class="hljs-string">'Intento de acceso denegado'</span>, log_type=<span class="hljs-string">'warn'</span>)
+</code></pre>
+
+  <h3>🔓 log_decrypt_file(decrypt_file_name: str, encrypted_file: str | None = None) → None</h3>
+  <p>Lee un archivo de log, descifra las líneas cifradas y escribe el resultado en texto plano. Requiere el extra <code>crypt</code> y la misma clave del archivo <code>.env</code>.</p>
+  <ul class="f-ul">
+    <li><strong>Parámetros</strong>:
+      <ul>
+        <li><code>decrypt_file_name</code> (str): Ruta del archivo de salida con el contenido descifrado</li>
+        <li><code>encrypted_file</code> (str, opcional): Archivo cifrado a leer. Si se omite, usa el log del logger actual</li>
+      </ul>
+    </li>
+  </ul>
+  <pre><code class="language-py">logger = Logger(<span class="hljs-string">'secure.log'</span>, env_file=<span class="hljs-string">'.env.example'</span>)
+logger.log_decrypt_file(<span class="hljs-string">'secure.decrypted.log'</span>)
+</code></pre>
 
   <h3>🔒 close() → bool</h3>
   <p>Cierra el archivo de log y libera los recursos del sistema.</p>
@@ -393,9 +497,12 @@ monitor_system()
 
   <h3>Niveles de Log Soportados</h3>
   <ul class="f-ul">
-    <li><span class="spn-blue">[INFO]</span> - Mensajes informativos generales</li>
-    <li><span class="spn-red">[ERROR]</span> - Excepciones y errores del sistema</li>
-    <li>� Futuros niveles: WARNING, DEBUG, CRITICAL</li>
+    <li><span class="spn-blue">[INFO]</span> - Mensajes informativos generales (<code>log()</code> o <code>log_crypt(..., log_type='info')</code>)</li>
+    <li><span class="spn-red">[ERROR]</span> - Excepciones y errores del sistema (<code>log_e()</code> o <code>log_type='error'</code>)</li>
+    <li><span class="spn-yellow">[WARN]</span> - Advertencias (<code>log_type='warn'</code>)</li>
+    <li><span class="spn-green">[SUCCESS]</span> - Operación completada (<code>log_type='success'</code>)</li>
+    <li><span class="spn-blue">[RESULT]</span> - Resultado de una operación (<code>log_type='result'</code>)</li>
+    <li><span class="spn-blue">[TEST]</span> - Nivel libre para pruebas (<code>log_type='test'</code>)</li>
   </ul>
 
   <h3>Gestión Inteligente de Rutas</h3>
@@ -505,16 +612,14 @@ logger.log(<span class="hljs-string">'Archivo procesado: 150 registros'</span>)
 
   <h2 id="próximas-características">🚀 Próximas Características</h2>
   <ul class="f-ul">
-    <li>🔄 Soporte para múltiples niveles de log (WARNING, DEBUG, CRITICAL)</li>
     <li>🔄 Context managers (with statement)</li>
     <li>🔄 Rotación automática de archivos por tamaño/fecha</li>
     <li>🔄 Configuración de formato personalizada</li>
     <li>🔄 Filtros de log por nivel</li>
     <li>🔄 Exportación a JSON/CSV</li>
-    <li>🔄 Modo debug para controlar salida en consola</li>
   </ul>
   <footer style="text-align: center; margin: 10px auto; position: fixed; bottom: 0; left: 0; right: 0;">
-   <span>© Tutos Rive 2025 - chromologger - Proyecto de código abierto bajo licencia MIT</span>
+   <span>© Tutos Rive 2026 - chromologger - Proyecto de código abierto bajo licencia MIT</span>
         <a href="https://github.com/tutosrive" target="_blank">
           <svg height="32" fill="white" aria-hidden="true" viewBox="0 0 24 24" version="1.1" width="32">
             <path
@@ -522,7 +627,6 @@ logger.log(<span class="hljs-string">'Archivo procesado: 150 registros'</span>)
             ></path>
           </svg>
         </a>
-  </footer>
   </footer>
 </body>
 
