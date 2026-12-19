@@ -1,13 +1,10 @@
 from typing import Union, IO, Literal
 from pathlib import Path
 
+open_write_modes = Literal["w+", "+w", "wt+", "w+t", "+wt", "tw+", "t+w", "+tw", "a+", "+a", "at+", "a+t", "+at", "ta+", "t+a", "+ta", "w", "wt", "tw", "a", "at", "ta"]
 open_modes = Literal[
-	"r+", "+r", "rt+", "r+t", "+rt", "tr+", "t+r", "+tr", "w+", "+w",
-	"wt+", "w+t", "+wt", "tw+", "t+w", "+tw", "a+", "+a", "at+", "a+t",
-	"+at", "ta+", "t+a", "+ta", "x+", "+x", "xt+", "x+t", "+xt", "tx+",
-	"t+x", "+tx", "w", "wt", "tw", "a", "at", "ta", "x", "xt", "tx",
-	"r", "rt", "tr", "U", "rU", "Ur", "rtU", "rUt", "Urt", "trU",
-	"tUr", "Utr",
+	"r+", "+r", "rt+", "r+t", "+rt", "tr+", "t+r", "+tr",  "x+", "+x", "xt+", "x+t", "+xt", "tx+","t+x", "+tx",  "x", "xt", "tx","r", "rt", "tr", "U", "rU", "Ur", "rtU", "rUt", "Urt", "trU", "tUr", "Utr",
+	open_write_modes
 ]
 
 class FileManager:
@@ -20,9 +17,9 @@ class FileManager:
 		return __file_opened
 
 	@staticmethod
-	def write_plain_text_file(file_path:str, message:str) -> None:
+	def write_plain_text_file(file_path:str, message:str, mode: open_write_modes = 'a') -> None:
 		try:
-			__file_opened: Union[IO, None] = FileManager.open_file(file_path)
+			__file_opened: Union[IO, None] = FileManager.open_file(file_path, mode=mode)
 			if __file_opened is not None:
 				__file_opened.write(str(message))
 				__file_opened.close()
@@ -31,9 +28,9 @@ class FileManager:
 		except Exception as e: raise e
 
 	@staticmethod
-	def write_plain_text_lines(file_path: str, lines: list[str]) -> None:
+	def write_plain_text_lines(file_path: str, lines: list[str], mode:open_modes = 'a') -> None:
 		try:
-			__file_opened: Union[IO, None] = FileManager.open_file(file_path)
+			__file_opened: Union[IO, None] = FileManager.open_file(file_path, mode=mode)
 			if __file_opened is not None:
 				__file_opened.writelines(lines)
 				__file_opened.close()
