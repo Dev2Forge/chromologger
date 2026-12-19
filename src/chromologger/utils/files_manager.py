@@ -31,6 +31,17 @@ class FileManager:
 		except Exception as e: raise e
 
 	@staticmethod
+	def write_plain_text_lines(file_path: str, lines: list[str]) -> None:
+		try:
+			__file_opened: Union[IO, None] = FileManager.open_file(file_path)
+			if __file_opened is not None:
+				__file_opened.writelines(lines)
+				__file_opened.close()
+			else:
+				raise FileNotFoundError(f"File referenced don't exists: {file_path}")
+		except Exception as e: raise e
+
+	@staticmethod
 	def get_abs_path(relative_path:str) -> str: return str(Path(relative_path).resolve().absolute())
 
 	@staticmethod

@@ -1,9 +1,10 @@
 import os
-from typing import Union
+from pathlib import Path
+from typing import Union, Callable
 from chromolog import Print
 from cryptography.fernet import Fernet
 from dotenv import set_key
-
+from datetime import datetime
 from chromologger.utils.dates import Dates
 from chromologger.utils.files_manager import FileManager
 
@@ -44,3 +45,22 @@ class Utils:
     @staticmethod
     def set_env_key(dotenv_path: str, key_to_set: str, value_to_set: str, encoding: str):
         if not os.getenv(key_to_set): set_key(dotenv_path=dotenv_path, key_to_set=key_to_set, value_to_set=value_to_set, encoding=encoding, quote_mode='never')
+
+    @staticmethod
+    def format_msg(msg: str, log_type: str) -> str:
+        __date: datetime = Dates.now_date()
+        return f'[{log_type.upper()}][{__date}] - {msg}'
+
+    @staticmethod
+    def is_crypt_available(callback: Callable) -> Callable:
+        def wrapper(*args, **kwargs) -> Callable:
+            try:
+                import cryptography;import dotenv
+                return callback(*args, **kwargs)
+            except ImportError: raise Exception("Please install 'chromologger[crypt]' to access to encryption capacity!")
+        return wrapper
+
+    @staticmethod
+    def format_filename_to_env(filename: str) -> str:
+        __file = Path(filename)
+        return __file.name.removesuffix(__file.suffix).replace('-', '_').replace('.', '_')

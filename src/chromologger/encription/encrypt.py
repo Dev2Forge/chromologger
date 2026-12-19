@@ -2,6 +2,8 @@ import os
 from base64 import urlsafe_b64decode
 
 import unicodedata
+from typing import Callable, Self
+
 from cryptography.fernet import Fernet
 from cryptography.hazmat.primitives.kdf.argon2 import Argon2id
 from dotenv import load_dotenv, set_key
@@ -11,7 +13,7 @@ from chromologger.utils.utils import Utils
 class Encrypt:
     def __init__(self, log_file_name:str, env_file: str = '.env.example', env_encoding: str = 'utf-8') -> None:
         self.__env_path: str = FileManager.get_abs_path(env_file)
-        self.__log_file_name: str = log_file_name.upper()
+        self.__log_file_name: str = Utils.format_filename_to_env(log_file_name.upper())
         load_dotenv(dotenv_path=self.__env_path, encoding=env_encoding, verbose=True)
         # self.__password: bytes = self.__env_password.encode(env_encoding)
         # self.__salt: bytes = os.urandom(16)
@@ -26,5 +28,15 @@ class Encrypt:
         __formated_msg = unicodedata.normalize('NFC', msg)
         return self.__encryptor.encrypt(data=__formated_msg.encode(encoding=encoding))
 
-    def decrypt_file(self, data: str | bytes):
+    def decrypt_file(self, data: str | bytes) -> bytes:
         return self.__encryptor.decrypt(token=data)
+
+def encrypt_data(filename: str, encoding: str, msg: str, env_file: str = '.env.example') -> str:
+    __instance: Encrypt = Encrypt(log_file_name=filename, env_file=env_file, env_encoding=encoding)
+    __encoded: bytes = __instance.encrypt_file(msg, encoding)
+    return __encoded.decode(encoding=encoding)
+
+def decrypt_data(filename: str, encoding: str, msg: str, env_file: str = '.env.example') -> str:
+    __instance: Encrypt = Encrypt(log_file_name=filename, env_file=env_file, env_encoding=encoding)
+    __decoded: bytes = __instance.decrypt_file(msg)
+    return __decoded.decode(encoding=encoding)
