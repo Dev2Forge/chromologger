@@ -13,3 +13,4 @@ node_modules/
 rhp/
 .idea/
 tests/
+**/build/

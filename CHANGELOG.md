@@ -1,105 +1,109 @@
-# Changelog
+# Change log
 
-Todas las versiones y cambios relevantes del proyecto **Chromologger**.
+All relevant versions and changes of the project **Chromologger**.
 
 ---
+
+## [0.2.0] - 2026-12-19
+- Added support to encryption logs (encrypt and decrypt methods)
+- Added different level logs (info, error, result, and others)
 
 ## [0.1.9] - 2025-07-16
 
-### Añadido
-- Se añadió la clase `FileManager`, responsable de gestionar todas las operaciones relacionadas con archivos: apertura, cierre, escritura y lectura. Mejora la cohesión y cumple con el principio **SOLID** de responsabilidad única.
-- Soporte para rutas relativas al definir archivos de log, resolviéndolas correctamente con `pathlib.Path`.
+### Added
+- Added the 'FileManager' class, responsible for managing all file-related operations: opening, closing, writing and reading. It improves cohesion and complies with the **SOLID** principle of single responsibility.
+- Support for relative paths when defining log files, solving them correctly with 'pathlib.Way`.
 
-### Cambiado
-- El parámetro `log_file_name` en la clase `Logger` ya no es obligatorio (salvo que especifiques explícitamente una ruta).
-- Ahora se detecta automáticamente el script que instanció el logger:
-   1. Se obtiene el directorio del script llamador.
-   2. Se construye la ruta del archivo de log en ese directorio.
-   3. Si no se indica nombre, se usa el valor predeterminado `log.log`.
-- Migración del cálculo de rutas absolutas de `os.path` a `pathlib.Path`.
+### Changed
+- The 'log_file_name' parameter in the 'Logger' class is no longer required (unless you explicitly specify a path).
+- The script that instantiated the logger is now automatically detected:
+   1. The directory of the calling script is obtained.
+   2. The path of the log file is constructed in that directory.
+   3. If no name is given, the default value 'log is used.log'.
+- Migration of the calculation of absolute routes of ' os.route 'to' pathlib.Way`.
 
-> ⚠️ Si el nombre del archivo no incluye ruta explícita, se crea en el mismo directorio desde donde se invocó el logger.
-
----
-
-## [0.1.9rc2]
-- Actualización del README.md.
+> ️ ️ If the file name does not include explicit path, it is created in the same directory from where the logger was invoked.
 
 ---
 
-## [0.1.9rc1]
-- Pruebas finales de la versión candidata antes del release.
+## [0.1. 9rc2]
+- Update of the README.md .
 
 ---
 
-## [0.1.9a2]
-- Corrección en el nombre del archivo de log que provocaba errores en algunos sistemas.
+## [0.1. 9rc1]
+- Final testing of the release candidate before release.
 
 ---
 
-## [0.1.9a1]
-- Refactor del manejo de rutas: de `os` a `pathlib`.
-- Soporte completo para rutas relativas.
-- Nuevo formato de mensajes de log:
-   - Método `log`:
-     ```txt
-     [INFO][2025-07-15 17:57:50.137718] - Mensaje de registro
+## [0.1. 9a2]
+- Correction in the name of the log file that caused errors in some systems.
+
+---
+
+## [0.1. 9a1]
+- Refactor of the route handling: from 'os` to 'pathlib'.
+- Full support for relative paths.
+- New log message format:
+   - 'Log` method:
+     "'txt
+     [INFORMATION][2025-07-15 17:57:50.137718] - Registration message
      ```
-   - Método `log_e`:
-     ```txt
-     [ERROR][2025-07-15 18:57:50.137718] - Exception - FileNotFoundError - File - ruta/al/archivo.py - ErrorLine: 35 - Message: descripción del error
+   - 'log_e` method:
+     "'txt
+     [ERROR][2025-07-15 18:57:50.137718] - Exception-FileNotFoundError - Archive- ruta/al/archivo.py -Error line: 35-Message: error description
      ```
-- Mejoras en la apertura y escritura de archivos.
+- Improvements in the opening and writing of files.
 
 ---
 
 ## [0.1.8]
-- Manejo de errores mejorado en `log_e(e: Exception)`.
-- Actualización del nombre de usuario en los logs.
+- Improved error handling in 'log_e (e: Exception)`.
+- Updating the user name in the logs.
 
 ---
 
 ## [0.1.7]
-- Corrección de errores menores.
+- Correction of minor errors.
 
 ---
 
 ## [0.1.6]
-- Actualización de dependencias.
+- Updating of dependencies.
 
 ---
 
 ## [0.1.5]
-- Corrección: se agregó la importación faltante de `traceback`.
+- Fix: Added the missing import of 'traceback`.
 
 ---
 
 ## [0.1.4]
-- Mejora en el manejo automático de dependencias usando `pip` directamente en lugar de `subprocess`.
+- Improvement in the automatic handling of dependencies using 'pip' directly instead of `threads'.
 
 ---
 
 ## [0.1.3]
-- Instalación automática de dependencias; el usuario ya no debe instalarlas manualmente.
+- Automatic installation of dependencies; the user no longer has to install them manually.
 
 ---
 
 ## [0.1.2]
-- Arreglo de errores relacionados con la publicación en PyPI (twine).
+- Fixing of errors related to the publication in PyPI (twine).
 
 ---
 
 ## [0.1.1]
-- Corrección de varios errores menores.
+- Correction of several minor errors.
 
 ---
 
 ## [0.1.0]
-- Versión inicial del proyecto.
+- Initial version of the project.
 
 ---
 
-Para más detalles, visita:
-- 📖 Documentación: https://docs.dev2forge.software/chromologger/
-- 🔗 Repositorio: https://github.com/Dev2Forge/chromologger
-- 🐍 PyPI: https://pypi.org/project/chromologger  
+For more details, visit:
+- ... Documentación: https://docs .dev2forge.software / chromologger/
+- Repos Repository: https://github.com/Dev2Forge/chromologger
+- P PyPI: https://pypi.org/project/chromologger  
