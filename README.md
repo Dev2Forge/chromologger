@@ -1,7 +1,5 @@
 # CHROMOLOGGER
 
----
-
 <div align="center" style="display: flex; align-items: center; justify-content: center; margin: 10px 0; gap: 10px; max-height: 48px; height: 48px;">
   <a href="https://github.com/sponsors/tutosrive" target="_blank">
   <img src="https://img.shields.io/badge/Sponsor-tutosrive-blue?style=for-the-badge&logo=github" alt="Sponsor me on GitHub">
@@ -17,7 +15,7 @@
 ---
 
 <!-- Badges -->
-  <div>
+  <div align="center">
 <!-- Total downloads -->
     <a href="https://pepy.tech/projects/chromologger"><img src="https://static.pepy.tech/badge/chromologger" alt="PyPI Downloads"></a>
 <!-- Versión actual -->
@@ -29,6 +27,8 @@
 <!-- Licencia -->
     <a href="https://raw.githubusercontent.com/tutosrive/chromologger/main/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/tutosrive/chromologger"></a>
   </div>
+
+---
 
 ```shell
 pip install chromologger
