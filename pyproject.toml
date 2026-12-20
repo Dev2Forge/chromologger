@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chromologger"
-version = "0.2.0"
+version = "0.2.0.3"
 description = "Chromologger to save your logs in files, now allow encrypt every sigle one log."
 readme = { file = "README.md", content-type = "text/markdown", charset = "utf-8" }
 license = "MIT"
@@ -62,8 +62,8 @@ package-dir = {"" = "src"}
 packages = { find = { where = ["src"] } }
 
 [project.urls]
-"Homepage" = "https://docs.dev2forge.software/chromologger/"
+"Homepage" = "https://docs.dev2forge.is-a.software/chromologger/"
 "Repository" = "https://github.com/Dev2Forge/chromologger/"
-"YouTube" = "https://www.youtube.com/@dev2forge"
+"YouTube" = "https://www.youtube.com/@tutosrive"
 "Issues" = "https://github.com/Dev2Forge/chromologger/issues/"
 "Changelog" = "https://github.com/Dev2Forge/chromologger/blob/main/CHANGELOG.md"
