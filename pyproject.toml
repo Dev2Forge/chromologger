@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chromologger"
-version = "0.2.0"
+version = "0.3.1"
 description = "Chromologger to save your logs in files, now allow encrypt every sigle one log."
 readme = { file = "README.md", content-type = "text/markdown", charset = "utf-8" }
 license = "MIT"
@@ -30,7 +30,7 @@ dependencies = [
     "chromolog==0.2.5"
 ]
 
-classifiers=[
+classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Intended Audience :: Information Technology",
@@ -58,12 +58,12 @@ classifiers=[
 crypt = ["cryptography==51.0.1", "python-dotenv==1.2.4"]
 
 [tool.setuptools]
-package-dir = {"" = "src"}
+package-dir = { "" = "src" }
 packages = { find = { where = ["src"] } }
 
 [project.urls]
-"Homepage" = "https://docs.dev2forge.software/chromologger/"
-"Repository" = "https://github.com/Dev2Forge/chromologger/"
-"YouTube" = "https://www.youtube.com/@dev2forge"
-"Issues" = "https://github.com/Dev2Forge/chromologger/issues/"
-"Changelog" = "https://github.com/Dev2Forge/chromologger/blob/main/CHANGELOG.md"
+"Homepage" = "https://docs.dev2forge.is-a.software/chromologger/"
+"Repository" = "https://github.com/tutosrive/chromologger/"
+"YouTube" = "https://www.youtube.com/@tutosrive"
+"Issues" = "https://github.com/tutosrive/chromologger/issues/"
+"Changelog" = "https://github.com/tutosrive/chromologger/blob/main/CHANGELOG.md"
