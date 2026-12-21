@@ -9,7 +9,7 @@ from .enums.others import FilesMetadata, LogType
 from .utils.files_manager import FileManager
 from .utils.utils import Utils
 
-__version__ = "0.2.0.2"
+__version__ = "0.3.0"
 __author__ = "tutosrive"
 current_path: str = FileManager.get_abs_dir(__file__)
 
