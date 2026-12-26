@@ -40,9 +40,9 @@ pip install chromologger
 > ```
 
 ---
-Check This:
+[Ask to Deep Wiki](https://deepwiki.com/tutosrive/chromologger)
 
-<a href="https://deepwiki.com/Dev2Forge/chromologger"><img height="250" alt="image" src="https://github.com/user-attachments/assets/5444894c-35f0-4abe-a9bf-6f257825dfc9" /></a>
+<a href="https://deepwiki.com/tutosrive/chromologger"><img height="250" alt="image" src="https://github.com/user-attachments/assets/c9f8aa65-173d-466c-8c7f-fc8660402d43" /></a>
 ---
 
 > Linux Commands - Android app, reference for +1900 commands, check
